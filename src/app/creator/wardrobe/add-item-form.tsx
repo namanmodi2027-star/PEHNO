@@ -5,7 +5,7 @@ import { btn, input, label } from "@/components/ui";
 import { CATEGORIES } from "@/lib/types";
 import { addWardrobeItem } from "../actions";
 
-export function AddItemForm() {
+export function AddItemForm({ brandSuggestions }: { brandSuggestions: string[] }) {
   const [state, action, pending] = useActionState(addWardrobeItem, {});
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -18,12 +18,18 @@ export function AddItemForm() {
     <form ref={formRef} action={action} className="grid gap-3 sm:grid-cols-2">
       <h2 className="font-semibold sm:col-span-2">Add a clothing item</h2>
       <div>
-        <label className={label} htmlFor="name">Item name *</label>
-        <input id="name" name="name" required placeholder="Indigo block-print kurta" className={input} />
+        <label className={label} htmlFor="item">Item name *</label>
+        <input id="item" name="item" required autoComplete="off" placeholder="Indigo block-print kurta" className={input} />
       </div>
       <div>
-        <label className={label} htmlFor="brandName">Brand *</label>
-        <input id="brandName" name="brandName" required placeholder="FabIndia" className={input} />
+        <label className={label} htmlFor="brand">Brand *</label>
+        {/* list= shows our brand suggestions as you type; autoComplete="off" stops Safari's contact AutoFill */}
+        <input id="brand" name="brand" required autoComplete="off" list="brand-suggestions" placeholder="Start typing… e.g. H&M" className={input} />
+        <datalist id="brand-suggestions">
+          {brandSuggestions.map((b) => (
+            <option key={b} value={b} />
+          ))}
+        </datalist>
       </div>
       <div>
         <label className={label} htmlFor="category">Category *</label>
@@ -40,7 +46,7 @@ export function AddItemForm() {
       </div>
       <div className="sm:col-span-2">
         <label className={label} htmlFor="productUrl">Product link (optional)</label>
-        <input id="productUrl" name="productUrl" type="url" placeholder="https://…" className={input} />
+        <input id="productUrl" name="productUrl" type="url" autoComplete="off" placeholder="https://…" className={input} />
       </div>
       <div className="sm:col-span-2">
         <label className={label} htmlFor="image">Product photo * (JPG/PNG/WebP, max 10 MB)</label>

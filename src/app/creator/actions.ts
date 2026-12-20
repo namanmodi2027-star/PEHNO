@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { newId, now } from "@/lib/ids";
 import { IMAGE_TYPES, saveUpload, VIDEO_TYPES } from "@/lib/storage";
+import { tidyBrand } from "@/lib/brands";
 import { garmentsForCreator } from "@/lib/garments";
 import { getProvider } from "@/lib/tryon";
 import { CATEGORIES, type ApprovalState, type Category, type Garment, type MediaType } from "@/lib/types";
@@ -28,8 +29,8 @@ function safeUrl(raw: string) {
 // Add a clothing item from ANY brand to the creator's wardrobe.
 export async function addWardrobeItem(_prev: FormState, form: FormData): Promise<FormState> {
   const user = await requireUser("creator");
-  const name = text(form, "name");
-  const brandName = text(form, "brandName");
+  const name = text(form, "item");
+  const brandName = tidyBrand(text(form, "brand"));
   const category = text(form, "category") as Category;
   const priceRaw = text(form, "price");
   const productUrlRaw = text(form, "productUrl");

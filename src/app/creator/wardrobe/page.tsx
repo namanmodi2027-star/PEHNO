@@ -1,5 +1,6 @@
 import { Card, GarmentTile, PageTitle } from "@/components/ui";
 import { requireUser } from "@/lib/auth/session";
+import { POPULAR_BRANDS } from "@/lib/brands";
 import { garmentsForCreator } from "@/lib/garments";
 import { archiveWardrobeItem } from "../actions";
 import { AddItemForm } from "./add-item-form";
@@ -9,6 +10,8 @@ export default async function WardrobePage() {
   const all = await garmentsForCreator(user.userId);
   const mine = all.filter((g) => g.ownerId === user.userId);
   const catalog = all.filter((g) => g.source === "brand_catalog");
+  // Suggestions: brands you've used, then brands on Pehno, then popular brands.
+  const brandSuggestions = [...new Set([...mine, ...catalog].map((g) => g.brandName).concat(POPULAR_BRANDS))];
 
   return (
     <div className="space-y-8">
@@ -18,7 +21,7 @@ export default async function WardrobePage() {
       />
 
       <Card>
-        <AddItemForm />
+        <AddItemForm brandSuggestions={brandSuggestions} />
       </Card>
 
       <section>
