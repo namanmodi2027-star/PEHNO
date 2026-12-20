@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "public/mediapipe/**",
   ]),
   {
     // Uploaded images are served by our own /api/files route, so plain <img> is fine.

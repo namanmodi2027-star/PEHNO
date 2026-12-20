@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { btn, Card, PageTitle } from "@/components/ui";
+import { btn, btnGhost, Card, PageTitle } from "@/components/ui";
 import { requireUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { garmentsForCreator } from "@/lib/garments";
@@ -33,8 +33,11 @@ export default async function CreatorHome() {
         ))}
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/creator/studio" className={btn}>
-          Make a new look
+        <Link href="/creator/mirror" className={btn}>
+          Open live mirror
+        </Link>
+        <Link href="/creator/studio" className={btnGhost}>
+          Upload a photo/video
         </Link>
         <Link href="/creator/wardrobe" className="text-sm font-semibold text-rose-600 underline self-center">
           Add clothes to wardrobe

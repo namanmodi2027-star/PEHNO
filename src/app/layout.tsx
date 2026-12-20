@@ -17,6 +17,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const nav =
     user?.role === "creator"
       ? [
+          ["/creator/mirror", "Live mirror"],
           ["/creator/studio", "Studio"],
           ["/creator/wardrobe", "Wardrobe"],
           ["/creator/posts", "Posts"],
